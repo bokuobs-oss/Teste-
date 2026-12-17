@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Teste dos 5 hábitos · Dr. Thiago Boku</title>
+<meta name="claude:search" content="Teste interativo com cinco hábitos de saúde (caminhada, musculação, sono, cardio e natureza). A pessoa marca o que já faz, vê sua nota de 0 a 5, o hábito mais fácil para começar e o que os estudos mostram. Visual verde-floresta com destaque lima. Outros nomes: quiz de hábitos, checklist de longevidade.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--g:#102B1E;--l:#C6F24E;--c:#C0CF99;--o:#4C5C1E;--n:#F2EEE6}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--g);color:var(--n);font-family:Inter,system-ui,sans-serif;min-height:100vh;display:flex;justify-content:center}
+.app{width:100%;max-width:560px;padding:22px 22px 40px;display:flex;flex-direction:column;min-height:100vh}
+.logo{font-weight:500;letter-spacing:.42em;font-size:18px;color:var(--c);margin-bottom:18px}
+.bar{height:6px;background:#1f4431;border-radius:6px;overflow:hidden;margin-bottom:22px}
+.bar i{display:block;height:100%;background:var(--l);width:0;transition:width .35s}
+h1{font-weight:800;font-size:44px;line-height:1;letter-spacing:-.035em}
+h1 em,h2 em{font-style:normal;color:var(--l)}
+h2{font-weight:800;font-size:34px;line-height:1.05;letter-spacing:-.03em;margin:6px 0 14px}
+.tag{font-size:13px;font-weight:800;letter-spacing:.08em;color:var(--l);text-transform:uppercase}
+p{font-size:18px;line-height:1.4;color:var(--n);margin:12px 0}
+.sub{color:var(--c)}
+.q{font-size:21px;font-weight:600;margin:20px 0 12px}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button,a.btn{font:inherit;cursor:pointer;border:0;border-radius:18px;padding:18px 12px;font-size:19px;font-weight:800;text-align:center;text-decoration:none;display:block}
+.yes{background:var(--l);color:var(--g)}
+.no{background:#1f4431;color:var(--n);border:2px solid #2f5a43}
+.sel{outline:4px solid var(--n)}
+.go{background:var(--l);color:var(--g);width:100%;margin-top:22px;font-size:21px;border-radius:60px}
+.ghost{background:none;color:var(--c);font-weight:500;font-size:16px;padding:14px;margin-top:6px;width:100%}
+details{background:#17372a;border-radius:16px;padding:14px 16px;margin:12px 0}
+summary{font-weight:800;font-size:16px;color:var(--l);cursor:pointer}
+details p{font-size:16px;margin:8px 0}
+.src{font-size:13px;color:var(--c)}
+.score{font-weight:800;font-size:110px;line-height:1;color:var(--l);letter-spacing:-.05em}
+.score small{font-size:46px;color:var(--n)}
+.card{background:var(--n);color:var(--g);border-radius:24px;padding:20px;margin:16px 0}
+.card p{color:var(--g);font-size:17px}
+.card b{font-weight:800}
+.list{margin:6px 0 0;padding:0;list-style:none}
+.list li{font-size:16px;margin:5px 0;color:var(--g);display:flex;gap:10px}
+.fine{font-size:13px;color:var(--c);margin-top:18px;line-height:1.4}
+.hide{display:none}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="logo">GENEXIS</div>
+<div class="bar"><i id="bar"></i></div>
+<div id="v"></div>
+</div>
+<script>
+const H=[
+{k:'passos',t:'Passos',meta:'Caminhar uns <em>6 km</em> por dia',q:'Você caminha uns 6 km por dia, somando tudo? (cerca de 75 minutos, ou uns 8 mil passos)',
+ est:'Paluch 2022, Lancet Public Health (PMID 35247352): 15 estudos, 47.471 adultos. Quem andava cerca de 7.800 passos por dia (uns 6 km) teve 45% menos risco de morrer, por qualquer causa, do que quem andava 3.500.',
+ ini:'Some 10 minutos de caminhada por dia a cada semana, até chegar nos 75 minutos no total. Estacione mais longe, desça um ponto antes. O celular já conta os seus passos.',
+ lim:'Associação. Os passos foram medidos por uma semana.',
+ first:'Subir seus passos aos poucos: some 10 minutos de caminhada por dia a cada semana, até chegar em uns 75 minutos no total (uns 6 km). O celular conta os passos para você.',zap:'caminhada (uns 6 km por dia)'},
+{k:'musculacao',t:'Musculação',meta:'<em>30 a 60 min</em> de musculação por semana',q:'Você faz musculação, 30 a 60 minutos por semana?',
+ est:'Momma 2022, Br J Sports Med (PMID 35228201): 16 estudos. Na faixa de 30 a 60 minutos por semana, o risco de morrer, por qualquer causa, foi de 10 a 20% menor. O estudo também viu menos risco de doença do coração, câncer e diabetes.',
+ ini:'Duas sessões curtas por semana, com os grandes movimentos: agachar, empurrar, puxar. Comece leve. Se tem doença ou dor, peça orientação antes.',
+ lim:'Associação. Atividade relatada pelas pessoas; qualidade da evidência baixa.',
+ first:'Começar com 2 sessões curtas por semana (30 a 60 minutos no total), com agachar, empurrar e puxar, bem leve no início. Se tem doença ou dor, procure orientação antes.',zap:'musculação (30 a 60 min por semana)'},
+{k:'sono',t:'Sono',meta:'Dormir e acordar <em>sempre no mesmo horário</em>',q:'Você dorme e acorda sempre no mesmo horário, inclusive no fim de semana?',
+ est:'Windred 2023, Sleep (PMID 37738616): 60.977 pessoas. Quem tinha o sono mais regular teve de 20 a 48% menos risco de morrer, por qualquer causa, do que quem tinha o mais irregular. A regularidade previu o risco melhor do que o número de horas dormidas.',
+ ini:'Fixe a hora de acordar, inclusive no fim de semana, com margem de 30 minutos. A hora de dormir vem sozinha.',
+ lim:'Associação. O sono foi medido por uma semana.',
+ first:'Fixar a hora de acordar, inclusive no fim de semana (margem de 30 minutos). A hora de dormir vem sozinha.',zap:'sono no mesmo horário'},
+{k:'cardio',t:'Cardio',meta:'<em>150 a 300 min</em> de cardio por semana',q:'Você faz cardio, 150 a 300 minutos por semana? (por exemplo, 30 minutos em 5 dias)',
+ est:'Arem 2015, JAMA Intern Med (PMID 25844730): 661.137 pessoas, 14 anos de seguimento. Quem fazia de 1 a 2 vezes o mínimo recomendado (150 min por semana) teve 31% menos risco de morrer, por qualquer causa. O maior ganho, 39%, veio com 3 a 5 vezes o mínimo.',
+ ini:'Divida em 30 minutos, 5 dias: caminhada rápida, bicicleta ou natação, em um ritmo em que dá para conversar, mas não cantar. Se tem doença do coração, peça orientação.',
+ lim:'Associação. Atividade relatada pelas pessoas.',
+ first:'Dividir em 30 minutos, 5 dias por semana: caminhada rápida, bicicleta ou natação, em um ritmo em que dá para conversar, mas não cantar.',zap:'cardio (150 a 300 min por semana)'},
+{k:'natureza',t:'Natureza',meta:'<em>20 a 30 min</em> na natureza, 3 vezes por semana',q:'Você passa de 20 a 30 minutos na natureza, 3 vezes por semana?',
+ est:'Hunter 2019, Frontiers in Psychology (PMID 31019479): 36 pessoas, 8 semanas. Quem passou de 20 a 30 minutos em um ambiente natural teve a maior queda de cortisol (hormônio do estresse) na saliva por tempo gasto. É o estudo mais fraco dos cinco: pequeno e sem grupo de comparação.',
+ ini:'Um parque, uma praça com árvores, uma trilha curta. Sem fone alto e, se der, sem olhar o celular. Três vezes por semana.',
+ lim:'Evidência inicial. Serve como hábito, não como tratamento.',
+ first:'Escolher um parque ou praça com árvores e ficar de 20 a 30 minutos, sem olhar o celular, 3 vezes por semana.',zap:'natureza (20 a 30 min, 3x por semana)'}
+];
+const ORDEM=['sono','passos','natureza','musculacao','cardio'];
+const ans={};let step=0;
+const v=document.getElementById('v'),bar=document.getElementById('bar');
+function esc(s){return s}
+function intro(){bar.style.width='0';v.innerHTML=`
+<div class="tag">Material gratuito</div>
+<h1 style="margin-top:10px">Teste dos <em>5 hábitos</em></h1>
+<p>Cinco hábitos, cada um com estudo por trás. Marque os que você já faz hoje, de verdade, e veja a sua nota de 0 a 5 e por onde começar.</p>
+<p class="sub">Leva 2 minutos. Não é diagnóstico nem avaliação médica.</p>
+<button class="go" onclick="show(1)">Começar o teste</button>`}
+function habit(i){const h=H[i-1];bar.style.width=(i/6*100)+'%';const a=ans[h.k];
+v.innerHTML=`<div class="tag">${h.t} · hábito ${i} de 5</div>
+<h2>${h.meta}</h2>
+<div class="q">${h.q}</div>
+<div class="btns"><button class="yes ${a===true?'sel':''}" onclick="pick('${h.k}',true)">Já faço</button><button class="no ${a===false?'sel':''}" onclick="pick('${h.k}',false)">Ainda não</button></div>
+<details><summary>O que os estudos mostram</summary><p>${h.est}</p><p class="src">Limitação: ${h.lim}</p></details>
+<details><summary>Como começar</summary><p>${h.ini}</p></details>
+${i>1?'<button class="ghost" onclick="show('+(i-1)+')">← Voltar</button>':'<button class="ghost" onclick="show(0)">← Voltar</button>'}`}
+function pick(k,val){ans[k]=val;setTimeout(()=>show(step+1),180);document.querySelectorAll('.btns button').forEach(b=>b.classList.remove('sel'));event.currentTarget.classList.add('sel')}
+function result(){bar.style.width='100%';
+const done=H.filter(h=>ans[h.k]),miss=H.filter(h=>!ans[h.k]),n=done.length;
+let first=null;for(const k of ORDEM){const h=miss.find(m=>m.k===k);if(h){first=h;break}}
+let msg,tip;
+if(n<=2){msg='Ótimo ponto de partida. O mais importante agora é começar por <b>um só</b> hábito, o mais fácil para a sua rotina, e mantê-lo por 2 semanas antes de somar outro.'}
+else if(n<=4){msg='Você já tem uma boa base. Falta pouco: ajuste <b>só o que falta</b> e o resto você já faz.'}
+else{msg='Parabéns pela constância! Você já faz os 5. O próximo passo é medir o que importa: <b>força, exames e composição corporal</b>, e não só fazer.'}
+tip=first?`<div class="card"><div class="tag" style="color:var(--o)">Comece por este</div><p><b>${first.t}.</b> ${first.first}</p></div>`:'';
+const fez=done.length?done.map(h=>h.zap).join('; '):'nenhum ainda';
+const nao=miss.length?miss.map(h=>h.zap).join('; '):'nenhum';
+const txt=`Oi, Dr. Thiago! Fiz o Teste dos 5 hábitos. Minha nota: ${n} de 5.\nJá faço: ${fez}.\nAinda não faço: ${nao}.\nQuero saber por onde começar.`;
+const url='https://wa.me/5549988878721?text='+encodeURIComponent(txt);
+v.innerHTML=`<div class="tag">Seu resultado</div>
+<div class="score">${n}<small> / 5</small></div>
+<p>${msg}</p>${tip}
+<ul class="list" style="margin:0 0 6px">${H.map(h=>`<li style="color:var(--n)">${ans[h.k]?'✓':'○'} ${h.zap}</li>`).join('')}</ul>
+<a class="btn go" href="${url}" target="_blank" rel="noopener">Enviar minha nota no WhatsApp</a>
+<p class="sub" style="font-size:16px;margin-top:14px">Eu olho o seu resultado e te digo por onde começar. A primeira consulta de avaliação é gratuita.</p>
+<button class="ghost" onclick="ans={};show(0)">Refazer o teste</button>
+<p class="fine">Os estudos mostram associação, não garantia, e cada pessoa responde de um jeito. Isto não é diagnóstico nem substitui consulta médica. Se tem pressão alta, problema no coração ou dor, converse com o seu médico antes de mudar a rotina de exercícios.<br><br>Fontes: Paluch 2022 (Lancet Public Health, PMID 35247352); Momma 2022 (Br J Sports Med, PMID 35228201); Windred 2023 (Sleep, PMID 37738616); Arem 2015 (JAMA Intern Med, PMID 25844730); Hunter 2019 (Front Psychol, PMID 31019479).<br><br>Dr. Thiago Boku · MSPBS 45012-MD · @thiagobokuoficial</p>`}
+function show(i){step=i;window.scrollTo(0,0);if(i===0)intro();else if(i<=5)habit(i);else result()}
+show(0);
+</script>
+</body>
+</html>
